@@ -16,6 +16,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Unzip project if it was uploaded as a zip
+        run: |
+          find . -maxdepth 1 -iname "*.zip" -print0 | while IFS= read -r -d '' z; do
+            echo "Unzipping $z"
+            unzip -q -o "$z" -d extracted
+          done
+
       - name: Find project folder
         id: proj
         run: |
